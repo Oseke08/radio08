@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RT-710MBN — учебный тренажёр</title>
+<link rel="stylesheet" href="style.css">
+<!-- model-viewer для 3D/AR -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА: имя + позывной -->
+<div id="login" class="screen">
+  <div class="login-box">
+    <h1>RT-710MBN</h1>
+    <p class="sub">Учебный тренажёр радиостанции CNR-710MB</p>
+    <label>Ваше имя / позывной</label>
+    <input id="callsign" type="text" placeholder="например, Сокол-1" maxlength="20">
+    <button id="enterBtn">ВОЙТИ В ТРЕНАЖЁР</button>
+    <p class="hint">Браузер запросит доступ к микрофону — разрешите его для связи.</p>
+  </div>
+</div>
+
+<!-- ОСНОВНОЙ ЭКРАН -->
+<div id="app" class="screen hidden">
+
+  <!-- Шапка -->
+  <header class="topbar">
+    <span class="callsign" id="myCallsign">—</span>
+    <span class="netinfo" id="netInfo">СЕТЬ: —</span>
+    <button id="show3dBtn" class="mini">3D / ОСМОТР</button>
+  </header>
+
+  <!-- Рабочая зона: рация по центру -->
+  <div class="stage">
+    <div class="radio" id="radio">
+      <img src="assets/radio.jpg" class="radio-bg" id="radioImg" alt="RT-710MBN" draggable="false">
+
+      <!-- ЖИВОЙ ДИСПЛЕЙ (рисуется поверх фото) -->
+      <div class="lcd" id="lcd">
+        <div class="lcd-row1"><span id="lcdMode">CLR</span><span id="lcdCh">02</span></div>
+        <div class="lcd-row2" id="lcdFreq">146.000.00</div>
+        <div class="lcd-row3" id="lcdMsg"></div>
+        <div class="lcd-bars" id="lcdBars"></div>
+      </div>
+
+      <!-- ИНДИКАТОРЫ CLR/SEC/AJ (светодиоды) -->
+      <div class="led" id="ledCLR" data-led="CLR"></div>
+      <div class="led" id="ledSEC" data-led="SEC"></div>
+      <div class="led" id="ledAJ"  data-led="AJ"></div>
+
+      <!-- РУЧКИ -->
+      <div class="hotspot knob" id="hsPower"   title="Выключатель / громкость"></div>
+      <div class="hotspot knob" id="hsChannel" title="Селектор каналов"></div>
+
+      <!-- КНОПКИ (верхний ряд) -->
+      <div class="hotspot btn" id="btnLITE" data-key="LITE"><span>LITE</span></div>
+      <div class="hotspot btn" id="btnFREQ" data-key="FREQ"><span>FREQ</span></div>
+      <div class="hotspot btn" id="btnTEST" data-key="TEST"><span>TEST</span></div>
+      <div class="hotspot btn" id="btnFNC"  data-key="FNC"><span>FNC</span></div>
+
+      <!-- КНОПКИ (нижний ряд) -->
+      <div class="hotspot btn" id="btnCLR" data-key="CLR"><span>CLR</span></div>
+      <div class="hotspot btn" id="btnSEC" data-key="SEC"><span>SEC</span></div>
+      <div class="hotspot btn" id="btnAJ"  data-key="AJ"><span>AJ</span></div>
+      <div class="hotspot btn" id="btnENT" data-key="ENT"><span>ENT</span></div>
+    </div>
+  </div>
+
+  <!-- Нижняя панель управления (PTT, SQ, частота) -->
+  <div class="controls">
+    <button id="pttBtn" class="ptt">PTT — ЗАЖАТЬ ДЛЯ ПЕРЕДАЧИ</button>
+    <div class="ctl-row">
+      <button id="sqBtn" class="mini">SQ (шумоподав.)</button>
+      <label class="vol">ГРОМК.
+        <input type="range" id="volRange" min="0" max="100" value="70">
+      </label>
+    </div>
+    <div class="peers" id="peers"></div>
+  </div>
+
+</div>
+
+<!-- ОВЕРЛЕЙ 3D -->
+<div id="overlay3d" class="overlay hidden">
+  <button id="close3d" class="close">✕ ЗАКРЫТЬ</button>
+  <model-viewer id="mv"
+    src="models/model.glb"
+    ios-src="models/model.usdz"
+    alt="3D-модель RT-710MBN"
+    camera-controls
+    auto-rotate
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-btn">ПОСМОТРЕТЬ В AR</button>
+  </model-viewer>
+  <p class="model-note">Демо-модель (заглушка). Замените файлы<br>
+     <code>public/models/model.glb</code> и <code>model.usdz</code> на свою.</p>
+</div>
+
+<!-- скрытый контейнер для аудио удалённых участников -->
+<div id="audioPool" style="display:none"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

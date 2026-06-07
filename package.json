@@ -1,0 +1,16 @@
+{
+  "name": "rt710mbn-trainer",
+  "version": "1.0.0",
+  "description": "Веб-симулятор военной радиостанции RT-710MBN (CNR-710MB) для учебного класса",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

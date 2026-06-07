@@ -1,0 +1,166 @@
+/* ============================================================
+   RT-710MBN Trainer — стиль
+   Военный утилитарный вид: тёмный фон, фосфорный дисплей.
+   ВАЖНО: hotspot-зоны позиционируются в % поверх фото,
+   поэтому масштабируются вместе с ним на ПК и телефоне.
+   ============================================================ */
+
+:root{
+  --bg:#0d0f0c;
+  --panel:#161a14;
+  --olive:#3a4a2f;
+  --olive-light:#5c6b48;
+  --phosphor:#9bf06a;       /* зелёный дисплей */
+  --phosphor-dim:#3f5a2c;
+  --amber:#e8b923;
+  --red:#e23b2e;
+  --text:#cdd3c4;
+  --mono:'Courier New','Consolas',monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--mono);
+  overflow:hidden;
+  user-select:none;
+}
+.hidden{display:none !important;}
+.screen{position:fixed;inset:0;}
+
+/* ---------- ЭКРАН ВХОДА ---------- */
+#login{display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%, #1a2014, #0d0f0c);}
+.login-box{background:var(--panel);border:1px solid var(--olive);
+  border-radius:10px;padding:32px 26px;width:min(92vw,380px);text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,.6);}
+.login-box h1{font-size:34px;letter-spacing:4px;color:var(--phosphor);}
+.login-box .sub{font-size:12px;color:var(--olive-light);margin:6px 0 22px;}
+.login-box label{display:block;text-align:left;font-size:12px;margin-bottom:6px;color:var(--text);}
+#callsign{width:100%;padding:12px;background:#0c0f0a;border:1px solid var(--olive);
+  color:var(--phosphor);font-family:var(--mono);font-size:16px;border-radius:6px;}
+#enterBtn{width:100%;margin-top:18px;padding:14px;background:var(--olive);
+  color:#eef;border:none;border-radius:6px;font-family:var(--mono);
+  font-size:15px;letter-spacing:1px;cursor:pointer;transition:.15s;}
+#enterBtn:active{background:var(--olive-light);}
+.hint{font-size:11px;color:#7d8a6a;margin-top:16px;line-height:1.5;}
+
+/* ---------- ОСНОВНОЙ ЭКРАН ---------- */
+#app{display:flex;flex-direction:column;}
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:var(--panel);border-bottom:1px solid var(--olive);font-size:12px;}
+.callsign{color:var(--phosphor);font-weight:bold;}
+.netinfo{color:var(--amber);flex:1;}
+.mini{background:var(--olive);color:#eef;border:none;padding:7px 10px;
+  border-radius:5px;font-family:var(--mono);font-size:11px;cursor:pointer;}
+.mini:active{background:var(--olive-light);}
+
+/* рабочая зона */
+.stage{flex:1;display:flex;align-items:center;justify-content:center;
+  padding:10px;overflow:hidden;}
+
+/* контейнер рации = базовая система координат для зон */
+.radio{position:relative;height:100%;max-height:78vh;}
+.radio-bg{height:100%;display:block;border-radius:6px;
+  box-shadow:0 8px 30px rgba(0,0,0,.7);}
+
+/* ---------- ЖИВОЙ ДИСПЛЕЙ ----------
+   координаты дисплея на фото: x 15-63%, y 50-64% */
+.lcd{position:absolute;left:15.5%;top:51.5%;width:47%;height:13%;
+  background:linear-gradient(#8fa86b,#7d9659);
+  border:1px solid #2c3a1e;border-radius:3px;
+  padding:4px 6px;color:#1a2410;font-weight:bold;
+  display:flex;flex-direction:column;justify-content:center;
+  font-size:clamp(8px,1.7vh,15px);line-height:1.15;overflow:hidden;
+  box-shadow:inset 0 0 8px rgba(0,0,0,.35);}
+.lcd.off{background:#4a5340;color:#2a3020;}
+.lcd-row1{display:flex;justify-content:space-between;font-size:1.1em;}
+.lcd-row2{font-size:1.25em;letter-spacing:1px;}
+.lcd-row3{font-size:.8em;color:#3a2a10;min-height:1em;}
+.lcd-bars{display:flex;gap:2px;margin-top:2px;height:5px;}
+.lcd-bars i{flex:1;background:#2c3a1e;opacity:.3;}
+.lcd-bars i.on{opacity:1;}
+
+/* ---------- ИНДИКАТОРЫ (светодиоды) ----------
+   ряд на ~8% сверху, x: CLR 14%, SEC 26%, AJ 38% */
+.led{position:absolute;width:3.2%;padding-bottom:3.2%;border-radius:50%;
+  top:7.5%;background:#241f10;border:1px solid #000;
+  box-shadow:inset 0 0 3px #000;transition:.1s;}
+#ledCLR{left:13%;}
+#ledSEC{left:25.5%;}
+#ledAJ {left:37.5%;}
+.led.on{background:var(--amber);box-shadow:0 0 10px var(--amber),inset 0 0 4px #fff6c0;}
+.led.green.on{background:var(--phosphor);box-shadow:0 0 10px var(--phosphor);}
+.led.red.on{background:var(--red);box-shadow:0 0 10px var(--red);}
+.led.blink{animation:blink .5s steps(1) infinite;}
+@keyframes blink{50%{opacity:.25;}}
+
+/* ---------- HOTSPOT-ЗОНЫ ---------- */
+.hotspot{position:absolute;cursor:pointer;}
+.hotspot.btn{width:17%;padding-bottom:17%;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;}
+.hotspot.btn span{font-size:0;} /* подписи уже на фото */
+.hotspot.btn::after{content:'';position:absolute;inset:0;border-radius:50%;
+  background:rgba(155,240,106,0);transition:.1s;}
+.hotspot.btn.press::after{background:rgba(155,240,106,.35);
+  box-shadow:0 0 14px rgba(155,240,106,.6);}
+
+/* ручки */
+.hotspot.knob{width:16%;padding-bottom:16%;border-radius:50%;}
+.hotspot.knob.press{box-shadow:0 0 0 3px rgba(232,185,35,.5) inset;border-radius:50%;}
+
+/* координаты кнопок (центры): верхний ряд y≈75%, нижний ≈85.5%; x 17/37/57/77 */
+#btnLITE{left:8.5%; top:67%;}
+#btnFREQ{left:28.5%;top:67%;}
+#btnTEST{left:48.5%;top:67%;}
+#btnFNC {left:68.5%;top:67%;}
+#btnCLR{left:8.5%; top:78%;}
+#btnSEC{left:28.5%;top:78%;}
+#btnAJ {left:48.5%;top:78%;}
+#btnENT{left:68.5%;top:78%;}
+
+/* ручки: power — слева сверху вне фото панели не видна, ставим у верх. левого угла;
+   channel — справа сверху (антенный угол). Это имитация. */
+#hsPower{left:2%;  top:0%; width:20%;padding-bottom:14%;border-radius:8px;}
+#hsChannel{left:72%;top:-2%;width:24%;padding-bottom:18%;border-radius:8px;}
+
+/* ---------- НИЖНИЕ КОНТРОЛЫ ---------- */
+.controls{padding:10px 12px 16px;background:var(--panel);
+  border-top:1px solid var(--olive);}
+.ptt{width:100%;padding:18px;font-size:16px;letter-spacing:1px;
+  background:#5a2420;color:#ffd9d4;border:2px solid #7a302a;border-radius:8px;
+  font-family:var(--mono);cursor:pointer;transition:.1s;}
+.ptt.active{background:var(--red);border-color:#ff6b5e;color:#fff;
+  box-shadow:0 0 24px rgba(226,59,46,.7);}
+.ctl-row{display:flex;gap:10px;align-items:center;margin-top:10px;}
+.vol{flex:1;font-size:11px;display:flex;align-items:center;gap:8px;color:var(--text);}
+.vol input{flex:1;accent-color:var(--phosphor);}
+.peers{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;min-height:18px;}
+.peer-chip{background:var(--olive);padding:4px 10px;border-radius:12px;
+  font-size:11px;color:#eef;}
+.peer-chip.talking{background:var(--phosphor);color:#0d0f0c;
+  box-shadow:0 0 10px var(--phosphor);}
+
+/* ---------- ОВЕРЛЕЙ 3D ---------- */
+.overlay{position:fixed;inset:0;background:#07080a;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#mv{width:100%;height:80%;background:#0d0f0c;}
+.close{position:absolute;top:14px;right:14px;z-index:51;background:var(--olive);
+  color:#eef;border:none;padding:10px 14px;border-radius:6px;
+  font-family:var(--mono);cursor:pointer;}
+.ar-btn{background:var(--amber);color:#1a1400;border:none;padding:12px 20px;
+  border-radius:8px;font-family:var(--mono);font-weight:bold;cursor:pointer;}
+.model-note{font-size:11px;color:#7d8a6a;text-align:center;margin-top:14px;line-height:1.6;}
+.model-note code{color:var(--amber);}
+
+/* ---------- АДАПТИВ ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .radio{max-height:88vh;}
+  .ptt{padding:12px;}
+}
+@media (min-width:760px){
+  .radio{max-height:82vh;}
+  .controls{max-width:560px;margin:0 auto;width:100%;}
+}
